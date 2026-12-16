@@ -64,7 +64,7 @@
       <div class="fact"><span class="eyebrow">Up next</span><span class="value" id="next">—</span></div>
       <div class="fact no-pass" id="noPass">
         <span class="eyebrow">No pass</span>
-        <span class="value" id="noPassStatus">Inactive</span>
+        <span class="value" id="noPassStatus">Hall passes allowed</span>
         <span class="fact-note">First and last 10 min of each period</span>
       </div>
     </div>
@@ -124,7 +124,7 @@ function updateNoPass(blocks,index,minute){
   }
   $('noPass').classList.toggle('is-active',active);
   const status=$('noPassStatus');
-  const message=active?'Keep halls clear':'Inactive';
+  const message=active?'Keep halls clear':'Hall passes allowed';
   if(status.textContent!==message)status.textContent=message;
 }
 function renderSchedule(info,active=-1){
