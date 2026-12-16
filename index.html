@@ -26,11 +26,12 @@
     .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.2rem;text-align:left}
     .fact{display:flex;flex-direction:column;justify-content:center;background:var(--wash);border-radius:.75rem;padding:.85rem 1rem;min-width:0}
     .value{display:block;font-size:clamp(1.05rem,4vw,1.35rem);font-weight:750;overflow-wrap:anywhere;margin-top:.15rem}
-    .fact-note{color:var(--muted);font-size:.875rem}
-    .no-pass.is-active{background:#b91c1c;color:#fff}
-    .no-pass.is-active .eyebrow{color:inherit;font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.03em}
+    .fact-note{font-size:.875rem}
+    .no-pass{background:#166534;color:#fff}
+    .no-pass .eyebrow{color:inherit}
+    .no-pass.is-active{background:#b91c1c}
+    .no-pass.is-active .eyebrow{font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.03em}
     .no-pass.is-active .value{font-size:1rem}
-    .no-pass.is-active .fact-note{color:inherit}
     .schedule{margin-top:1rem}
     h2{font-size:1.2rem;margin:0 0 .75rem}
     ol{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
