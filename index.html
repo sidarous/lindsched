@@ -23,9 +23,15 @@
     #range{color:var(--muted)}
     .meter{height:.8rem;background:#e8e2df;border-radius:99rem;overflow:hidden;margin:1.2rem 0 .75rem}
     #bar{width:0;height:100%;background:var(--accent);border-radius:inherit;transition:width .5s linear}
-    .facts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.2rem;text-align:left}
-    .fact{background:var(--wash);border-radius:.75rem;padding:.85rem 1rem;min-width:0}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.2rem;text-align:left}
+    .fact{display:flex;flex-direction:column;justify-content:center;background:var(--wash);border-radius:.75rem;padding:.85rem 1rem;min-width:0}
     .value{display:block;font-size:clamp(1.05rem,4vw,1.35rem);font-weight:750;overflow-wrap:anywhere;margin-top:.15rem}
+    .fact-note{font-size:.875rem}
+    .no-pass{background:#166534;color:#fff}
+    .no-pass .eyebrow{color:inherit}
+    .no-pass.is-active{background:#b91c1c}
+    .no-pass.is-active .eyebrow{font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.03em}
+    .no-pass.is-active .value{font-size:1rem}
     .schedule{margin-top:1rem}
     h2{font-size:1.2rem;margin:0 0 .75rem}
     ol{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
@@ -56,6 +62,11 @@
     <div class="facts">
       <div class="fact"><span class="eyebrow">Time remaining</span><span class="value" id="remaining">—</span></div>
       <div class="fact"><span class="eyebrow">Up next</span><span class="value" id="next">—</span></div>
+      <div class="fact no-pass" id="noPass">
+        <span class="eyebrow">No pass</span>
+        <span class="value" id="noPassStatus">Hall passes allowed</span>
+        <span class="fact-note">First and last 10 min of each period</span>
+      </div>
     </div>
   </section>
 
@@ -102,6 +113,20 @@ function duration(seconds){
   const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;
   return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;
 }
+function updateNoPass(blocks,index,minute){
+  let active=false;
+  if(index>=0){
+    const [start,label]=blocks[index];
+    const end=blocks[index+1][0];
+    const isClassPeriod=/\bperiod\b/i.test(label)&&!/\bpassing\b/i.test(label);
+    const restrictionMinutes=10;
+    active=isClassPeriod&&(minute<start+restrictionMinutes||minute>=end-restrictionMinutes);
+  }
+  $('noPass').classList.toggle('is-active',active);
+  const status=$('noPassStatus');
+  const message=active?'Keep halls clear':'Hall passes allowed';
+  if(status.textContent!==message)status.textContent=message;
+}
 function renderSchedule(info,active=-1){
   const list=$('schedule');
   list.replaceChildren();
@@ -130,6 +155,9 @@ function renderSchedule(info,active=-1){
 }
 function update(){
   const now=new Date(),schoolTime=zonedNow(now),key=schoolTime.key,minute=schoolTime.minute,info=findSchedule(key);
+  const b=info?.blocks;
+  const active=b?.findIndex(([start],index)=>index<b.length-1&&minute>=start&&minute<b[index+1][0])??-1;
+  updateNoPass(b,active,minute);
   $('clock').textContent=now.toLocaleString('en-US',{timeZone:calendarData.timezone,weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
   $('day').textContent=info?info.name:'Schedule unavailable';
   document.documentElement.style.setProperty('--accent',info?.color||calendarData.site.defaultColor);
@@ -141,9 +169,6 @@ function update(){
     $('status').textContent='Today';$('current').textContent=info.allDay;$('range').textContent='All day';$('remaining').textContent='—';$('next').textContent='—';setProgress(100);
     if(renderedDate!==key){renderSchedule(info);renderedDate=key}return;
   }
-  const b=info.blocks;
-  let active=-1;
-  for(let i=0;i<b.length-1;i++)if(minute>=b[i][0]&&minute<b[i+1][0])active=i;
   if(minute<b[0][0]){
     $('status').textContent='Before school';$('current').textContent='School has not started';$('range').textContent=`Begins at ${timeLabel(b[0][0])}`;$('remaining').textContent=duration((b[0][0]-minute)*60);$('next').textContent=b[0][1];setProgress(0);
   }else if(minute>=b.at(-1)[0]){
