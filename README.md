@@ -18,6 +18,7 @@ Open **[Lindblom Current Schedule](https://mark.sidarous.net/lindsched/)** in an
 - Shows the current class or passing period
 - Counts down to the next scheduled block
 - Shows progress through the current block
+- Turns the NO PASS card red during the first and last 10 minutes of every block that is not a passing period, including periods, advisory, flex, colloquium, assemblies, and exams
 - Lists the complete schedule for the day and highlights the current block
 - Recalculates the current schedule and countdown every second
 

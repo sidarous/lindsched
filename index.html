@@ -118,9 +118,10 @@ function updateNoPass(blocks,index,minute){
   if(index>=0){
     const [start,label]=blocks[index];
     const end=blocks[index+1][0];
-    const isClassPeriod=/\bperiod\b/i.test(label)&&!/\bpassing\b/i.test(label);
+    // Every block except a passing period counts as class time: periods, advisory, flex, colloquium, assemblies, exams.
+    const isClassTime=!/\bpassing\b/i.test(label);
     const restrictionMinutes=10;
-    active=isClassPeriod&&(minute<start+restrictionMinutes||minute>=end-restrictionMinutes);
+    active=isClassTime&&(minute<start+restrictionMinutes||minute>=end-restrictionMinutes);
   }
   $('noPass').classList.toggle('is-active',active);
   const status=$('noPassStatus');
