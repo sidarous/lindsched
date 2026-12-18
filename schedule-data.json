@@ -10,7 +10,7 @@
     "defaultColor": "#66151c",
     "contact": "Questions or corrections? Please contact Mr. Sidarous."
   },
-  "revisionNote": "Revised 2026/09/04 to reimplement 5 min refresh.",
+  "revisionNote": "Revised 2026/12/18 to fix wording on Hall Pass block.",
   "dayTypes": [
     {
       "label": "Gold 1–4 Day",
